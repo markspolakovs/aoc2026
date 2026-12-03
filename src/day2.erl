@@ -16,21 +16,20 @@ solve(Input, Part) ->
 
 part2(Program) ->
     Freqs = util:count_elems(Program),
-    NP = addN(
-           addN(
-             addN(
-               addN(
-                 addN(
-                   addN([], maps:get(r, Freqs, 0), r), maps:get(v, Freqs, 0), v),
-                 maps:get(b, Freqs, 0),
-                 b),
-               maps:get(g, Freqs, 0),
-               g),
-             maps:get(y, Freqs, 0),
-             y),
-           maps:get(o, Freqs, 0),
-           o),
-    NP.
+    addN(
+      addN(
+        addN(
+          addN(
+            addN(
+              addN([], maps:get(r, Freqs, 0), r), maps:get(v, Freqs, 0), v),
+            maps:get(b, Freqs, 0),
+            b),
+          maps:get(g, Freqs, 0),
+          g),
+        maps:get(y, Freqs, 0),
+        y),
+      maps:get(o, Freqs, 0),
+      o).
 
 
 addN(Acc, N, _) when N == 0 -> Acc;
