@@ -2,6 +2,7 @@
 
 -export([solve/2]).
 
+
 solve(Input, Part) ->
     {ok, Fd} = file:open(Input, [read]),
     Top = find_most_common(Fd),

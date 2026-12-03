@@ -2,8 +2,6 @@
 
 -export([main/1]).
 
--import(day1, [solve/2]).
-
 
 main([]) ->
     io:format("Usage: aoc2026 [day] [sample] [part2]"),
@@ -24,6 +22,7 @@ main([Day | Rest]) ->
 exec(DayStr, Part, InputPath) ->
     Fun = case DayStr of
               "1" -> fun day1:solve/2;
+              "2" -> fun day2:solve/2;
               _ -> io:format("Unknown day ~p~n", [DayStr]), erlang:halt(1)
           end,
     case apply(Fun, [InputPath, Part]) of
