@@ -6,10 +6,11 @@
 solve(Input, Part) ->
     {ok, ProgramRaw} = file:read_file(Input),
     Program = [ list_to_existing_atom([C]) || C <- lists:delete(10, binary_to_list(ProgramRaw)) ],
-    case Part of
-        one -> io:format("Total travel: ~p~n", [step(Program)]);
-        two -> io:format("Total travel: ~p~n", [step(part2(Program))])
-    end,
+    ProgramFinal = case Part of
+                       one -> Program;
+                       two -> part2(Program)
+                   end,
+    io:format("Total travel: ~p~n", [step(ProgramFinal)]),
     ok.
 
 
